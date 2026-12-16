@@ -5,6 +5,9 @@ description: >-
   Actorize JavaScript/TypeScript (SDK with Actor.init/exit), Python (async
   context manager), or any language (CLI wrapper). Use when migrating code to
   Apify, wrapping CLI tools as Actors, or adding Actor SDK to existing projects.
+  Don't use for new Actors from scratch (use apify-actor-development), for
+  calling Actors from an app (use apify-sdk-integration), or for code unrelated
+  to Apify.
 user-invocable: false
 ---
 # Apify Actorization
@@ -37,7 +40,7 @@ apify --help
 apify --version # The flag needs Apify CLI 1.5.0 or newer
 ```
 
-If not installed, use one of these methods (listed in order of preference):
+If not installed, ask the user whether to install it, show the exact command, and wait for their confirmation. Use one of these methods (listed in order of preference):
 
 ```bash
 # Preferred: install via a package manager (provides integrity checks)
