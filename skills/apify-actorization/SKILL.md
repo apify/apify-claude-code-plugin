@@ -5,6 +5,9 @@ description: >-
   Actorize JavaScript/TypeScript (SDK with Actor.init/exit), Python (async
   context manager), or any language (CLI wrapper). Use when migrating code to
   Apify, wrapping CLI tools as Actors, or adding Actor SDK to existing projects.
+  Don't use for new Actors from scratch (use apify-actor-development), for
+  calling Actors from an app (use apify-sdk-integration), or for code unrelated
+  to Apify.
 user-invocable: false
 ---
 # Apify Actorization
@@ -37,7 +40,7 @@ apify --help
 apify --version # The flag needs Apify CLI 1.5.0 or newer
 ```
 
-If not installed, use one of these methods (listed in order of preference):
+If not installed, ask the user whether to install it, show the exact command, and wait for their confirmation. Use one of these methods (listed in order of preference):
 
 ```bash
 # Preferred: install via a package manager (provides integrity checks)
@@ -146,7 +149,7 @@ Validate schemas against `@apify/json_schemas` npm package.
 
 **IMPORTANT:** Always generate a README.md as part of actorization. The README is the Actor's landing page on Apify Store and is critical for discoverability (SEO), user onboarding, and support. Do not consider an Actor complete without a proper README.
 
-See the Actor README guidelines at `skills/apify-actor-development/references/actor-readme.md` for the required structure including: intro and features, data extraction table, step-by-step tutorial, pricing info, input/output examples, and FAQ. Aim for at least 300 words with SEO-optimized H2/H3 headings. Also review these top Actors for best practices:
+See the Actor README guidelines in [actor-readme.md](../apify-actor-development/references/actor-readme.md) for the required structure including: intro and features, data extraction table, step-by-step tutorial, pricing info, input/output examples, and FAQ. Aim for at least 300 words with SEO-optimized H2/H3 headings. Also review these top Actors for best practices:
 
 - [Instagram Scraper](https://apify.com/apify/instagram-scraper)
 - [Google Maps Scraper](https://apify.com/compass/crawler-google-places)
