@@ -131,6 +131,16 @@ Also good to know:
 
 Apify processes this data under its [privacy policy](https://docs.apify.com/legal/privacy-policy).
 
+### Personal data in Actor results
+
+Some Actors on Apify Store can return business contact details of named people, such as a work email address, phone number, or social media profile.
+
+**Where the data comes from.** Apify does not keep a database of contacts and does not sell contact data. An Actor collects data when you run it, from the sources described on its Apify Store page, typically publicly available web pages such as company websites, business directories, and public profiles.
+
+**Legal basis.** You decide what data to collect, from which sources, and for what purpose. You are the controller of personal data in your results and need your own legal basis for collecting and using it. Apify processes this data only on your behalf, as a processor under the [Data Processing Addendum](https://docs.apify.com/legal/data-processing-addendum). Apify does not hold or use it for its own purposes.
+
+**How to opt out.** Apify does not keep a database of contacts, so there is no Apify list to be removed from. Actors read data from the original source, and removing it there is what stops it from appearing in future results. If you believe an Actor run through Apify returned your personal data, write to [privacy@apify.com](mailto:privacy@apify.com) and tell us which Actor or source is involved.
+
 ## Troubleshooting
 
 **The install command can't find Apify.** Add the Apify marketplace, then install from it:
