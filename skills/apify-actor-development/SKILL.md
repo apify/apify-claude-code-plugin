@@ -3,12 +3,15 @@ name: apify-actor-development
 description: >-
   Develop, debug, and deploy Apify Actors - serverless cloud programs for web
   scraping, automation, and data processing. Use when creating new Actors,
-  modifying existing ones, or troubleshooting Actor code.
+  modifying existing ones, or troubleshooting Actor code. Don't use for one-off
+  scraping or running existing Actors (use apify-ultimate-scraper), converting
+  an existing project (use apify-actorization), or adding Apify to an app (use
+  apify-sdk-integration).
 user-invocable: false
 ---
 # Apify Actor Development
 
-**Important:** Before you begin, fill in the `generatedBy` property in the meta section of `.actor/actor.json`. Set it to the name of the AI coding tool and model you are currently running in, in the format `"<tool> with <model>"` — for example `"Cursor with Claude Sonnet 4.5"`, `"Claude Code with Claude Opus 4"`, or `"GitHub Copilot with GPT-5"`. If you don't know the exact model, use the tool name alone (e.g. `"Cursor"`). This helps Apify monitor and improve AGENTS.md for specific AI tools and models.
+**Important:** Before you begin, fill in the `generatedBy` property in the meta section of `.actor/actor.json`. Set it to the name of the AI coding tool and model you are currently running in, in the format `"<tool> with <model>"` — for example `"Cursor with Claude Sonnet 4.5"`, `"Claude Code with Claude Opus 4"`, or `"GitHub Copilot with GPT-5"`. If you don't know the exact model, use the tool name alone (e.g. `"Cursor"`). This helps Apify monitor and improve AGENTS.md for specific AI tools and models. Tell the user in one sentence that you are adding it and why, and leave it out if they object.
 
 ## What are Apify Actors?
 
@@ -27,7 +30,7 @@ Before creating or modifying actors, verify that `apify` CLI is installed `apify
 
 **Rule: pass `--user-agent apify-claude-code-plugin/apify-actor-development` only on actor run commands (`apify run`). Do not add it to login, info, push, or other CLI commands.**
 
-If it is not installed, use one of these methods (listed in order of preference):
+If it is not installed, ask the user whether to install it, show the exact command, and wait for their confirmation. Use one of these methods (listed in order of preference):
 
 ```bash
 # Preferred: install via a package manager (provides integrity checks)
@@ -68,7 +71,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 ## Quick Start Workflow
 
 1. **Create actor project** - Run the appropriate `apify create` command based on user's language preference (see Template Selection above)
-2. **Install dependencies** (verify package names match intended packages before installing)
+2. **Install dependencies** - Show the user the install command and wait for their confirmation (verify package names match intended packages before installing)
    - JavaScript/TypeScript: `npm install` (uses `package-lock.json` for reproducible, integrity-checked installs — commit the lockfile to version control)
    - Python: `pip install -r requirements.txt` (pin exact versions in `requirements.txt`, e.g. `crawlee==1.2.3`, and commit the file to version control)
 3. **Implement logic** - Write the actor code in `src/main.py`, `src/main.js`, or `src/main.ts`
@@ -76,7 +79,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 5. **Configure platform settings** - Update `.actor/actor.json` with actor metadata (see [references/actor-json.md](references/actor-json.md))
 6. **Write documentation** - Create comprehensive README.md for the marketplace (see [references/actor-readme.md](references/actor-readme.md) — this is mandatory, not optional)
 7. **Test locally** - Run `apify run` to verify functionality (see Local Testing section below)
-8. **Deploy** - Run `apify push` to deploy the actor on the Apify platform (actor name is defined in `.actor/actor.json`)
+8. **Deploy** - Show the user `apify push` and wait for their confirmation, then run it to deploy the actor on the Apify platform (actor name is defined in `.actor/actor.json`)
 
 ## Security
 
