@@ -25,16 +25,9 @@ Google Maps results vary by language and location. Set `language: "en"` explicit
 ### Pipeline
 1. **Search profiles** -> `harvestapi/linkedin-profile-search`
    - Key input: `keyword`, `location`, `title`, `limit`
-2. **Enrich with details** -> `harvestapi/linkedin-profile-scraper`
-   - Pipe: `results[].profileUrl` -> `urls`
-   - Key input: `urls`, `includeEmail` (set to `true` for email discovery)
 
 ### Output fields
 Step 1: `fullName`, `headline`, `location`, `profileUrl`, `currentCompany`
-Step 2: `experience[]`, `education[]`, `skills[]`, `email`, `phone`
-
-### Cost estimate
-Step 2 with `includeEmail: true` costs ~$0.01/profile. For 500 profiles, budget ~$5.
 
 ### Gotcha
 LinkedIn Actors are all PPE. Estimate the cost and wait for the user's confirmation before every run (see `../gotchas.md`).
@@ -47,12 +40,9 @@ LinkedIn Actors are all PPE. Estimate the cost and wait for the user's confirmat
 ### Pipeline
 1. **Extract leads** -> `harvestapi/linkedin-profile-search`
    - Key input: `searchUrl` (Sales Navigator search URL), `maxResults`, `proxy` settings
-2. **Verify emails** -> native n8n Hunter.io node or HTTP Request to ZeroBounce API
-   - Pipe: `results[].email` -> email verification input
 
 ### Output fields
-Step 1: `fullName`, `email`, `companyName`, `jobTitle`, `connectionDegree`, `profileUrl`
-Step 2: `result` (valid/risky/invalid), `score`
+Step 1: `fullName`, `companyName`, `jobTitle`, `connectionDegree`, `profileUrl`
 
 ### Cost estimate
 `harvestapi/linkedin-profile-search` is PPE. 1,000 leads at typical rates runs ~$5-10. Confirm before every run, and again before scheduling daily runs.

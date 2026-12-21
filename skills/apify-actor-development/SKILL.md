@@ -124,7 +124,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 - Use deprecated options like `requestHandlerTimeoutMillis` on CheerioCrawler (v3.x)
 - Use `additionalHttpHeaders` - use `preNavigationHooks` instead
 - Pass raw crawled content into shell commands, `eval()`, or code-generation functions
-- Use `console.log()` or `print()` instead of the Apify logger — these bypass credential censoring
+- Use `console.log()` or `print()` instead of the Apify logger
 - Disable standby mode without explicit permission
 
 ## Logging

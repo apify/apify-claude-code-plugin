@@ -49,12 +49,12 @@ Product Hunt ranking changes throughout the day. Schedule the scrape for end-of-
 ---
 
 ## Sales meeting prep from LinkedIn and news
-**When:** A calendar event is detected and the user needs a briefing on meeting attendees - their recent activity, company context, and conversation talking points - delivered before the meeting.
+**When:** A calendar event is detected and the user needs a briefing on meeting attendees - their role, company context, and conversation talking points - delivered before the meeting.
 
 ### Pipeline
 1. **Trigger on calendar event** (n8n: Google Calendar Trigger, filter for events starting in 30 min)
-2. **Extract attendee LinkedIn activity** -> `harvestapi/linkedin-profile-scraper` + `harvestapi/linkedin-profile-posts`
-   - Key input: `profiles` (attendee LinkedIn URLs), `maxPosts` (5 recent posts)
+2. **Extract attendee profiles** -> `harvestapi/linkedin-profile-scraper`
+   - Key input: `profiles` (attendee LinkedIn URLs)
 3. **Extract company context** -> `harvestapi/linkedin-company`
    - Pipe: `results[].currentCompany` -> company name
 4. **Search recent news** -> `apify/google-search-scraper`
@@ -64,13 +64,12 @@ Product Hunt ranking changes throughout the day. Schedule the scrape for end-of-
 6. **Deliver** via Gmail or WhatsApp node 30 minutes before meeting start
 
 ### Output fields
-Profiles: `fullName`, `headline`, `recentPosts[]`, `experience[0]`
-Posts: `postText`, `publishedAt`, `likes`, `comments`
+Profiles: `fullName`, `headline`, `experience[0]`
 Company: `description`, `employeeCount`, `recentNews`
 Search: `organicResults[].title`, `organicResults[].snippet`, `organicResults[].url`
 
 ### Cost estimate
-All HarvestAPI Actors are PPE. Per meeting with 2 attendees: profile scraper ~$0.02, posts ~$0.01, company ~$0.005, Google search ~$0.01. Total: ~$0.05 per meeting prep.
+All HarvestAPI Actors are PPE. Per meeting with 2 attendees: profile scraper ~$0.02, company ~$0.005, Google search ~$0.01. Total: ~$0.04 per meeting prep.
 
 ### Gotcha
 LinkedIn profile URLs must be in the calendar event description or a linked CRM record - they won't auto-resolve from email addresses. Set up a step in your CRM or calendar template to include LinkedIn URLs for attendees. Without a valid `profileUrl`, the HarvestAPI Actors return empty results.

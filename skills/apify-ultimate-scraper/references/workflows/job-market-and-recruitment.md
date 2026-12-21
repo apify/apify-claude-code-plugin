@@ -23,16 +23,9 @@ Both Actors are PPE. Step 1: ~$0.001/job. Step 2: ~$0.005/job. For 200 jobs, tot
 ### Pipeline
 1. **Search profiles** -> `harvestapi/linkedin-profile-search`
    - Key input: `keyword`, `title`, `location`, `industry`, `limit`
-2. **Enrich with details** -> `apimaestro/linkedin-profile-full-sections-scraper`
-   - Pipe: `results[].profileUrl` -> `urls`
-   - Key input: `urls`
 
 ### Output fields
 Step 1: `fullName`, `headline`, `location`, `profileUrl`, `currentCompany`
-Step 2: `experience[]`, `education[]`, `skills[]`, `certifications[]`, `languages[]`
-
-### Gotcha
-Step 2 (`apimaestro/linkedin-profile-full-sections-scraper`) costs ~$0.01/profile - the most expensive LinkedIn scraper. Use sparingly for shortlisted candidates only.
 
 ## Sales signal outreach - job posting as buying signal
 **When:** User wants to monitor company job postings as a signal to identify sales opportunities - e.g., a "Head of Data Engineering" hire suggests budget for data tooling.

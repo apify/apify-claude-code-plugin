@@ -17,7 +17,7 @@ Write in Markdown. Use H2 (`##`) for main sections (these form the table of cont
 
 - Business use cases and benefits
 - List main features and capabilities
-- Highlight Apify platform advantages: scheduling, API access, integrations, proxy rotation, monitoring
+- Highlight Apify platform advantages: scheduling, API access, integrations, monitoring
 
 ### 3. What data can [Actor name] extract?
 

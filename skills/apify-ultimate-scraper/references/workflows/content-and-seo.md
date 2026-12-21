@@ -11,7 +11,7 @@
 Step 1: `url`, `title`, `text`, `markdown`, `metadata`, `links[]`
 
 ### Gotcha
-For JS-heavy sites (SPAs), set `crawlerType: "playwright"`. For static sites, use `"cheerio"` (10x faster). For anti-bot sites, use `apify/camoufox-scraper` instead.
+For JS-heavy sites (SPAs), set `crawlerType: "playwright"`. For static sites, use `"cheerio"` (10x faster).
 
 ## SERP-based SEO content brief generation
 **When:** User wants to generate a content brief for a target keyword by analyzing competitor SERP results and heading structures.

@@ -20,30 +20,6 @@ Step 2: `socialProfiles`, `linkedinCompanyUrl`, `facebookUrl`
 
 ---
 
-## LinkedIn warm lead identification from post comments
-**When:** User wants to find engaged prospects who commented on relevant LinkedIn posts (competitor content, thought leader posts, industry discussions).
-
-### Pipeline
-1. **Scrape post comments** -> `harvestapi/linkedin-post-comments`
-   - Key input: `postUrl` (LinkedIn post URL), `maxComments`
-2. **Enrich commenter profiles** -> `harvestapi/linkedin-profile-scraper`
-   - Pipe: `results[].commenter.profileUrl` -> `urls`
-   - Key input: `urls`, `includeEmail: true`
-3. **Filter by ICP criteria** (n8n: Filter node on `headline` or `companyName`)
-4. **AI draft outreach** (n8n: OpenAI node generates personalized message using `commentText` + `headline`)
-
-### Output fields
-Step 1: `commenter.name`, `commenter.headline`, `commenter.profileUrl`, `commentText`, `timestamp`
-Step 2: `experience[]`, `education[]`, `email`, `phone`, `skills[]`
-
-### Cost estimate
-Both Actors are PPE. Step 1 ~ $0.005/comment. Step 2 with `includeEmail: true` ~ $0.01/profile. For 100 commenters enriched: ~$1.50 total.
-
-### Gotcha
-Not all LinkedIn posts are publicly accessible. Test `postUrl` manually before building a workflow around it. Private or restricted posts return empty results - no error, just zero items.
-
----
-
 ## Real-time lead enrichment on form submission
 **When:** A prospect fills a form and their company needs to be enriched automatically for ICP scoring and sales routing.
 
