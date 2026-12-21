@@ -37,15 +37,12 @@ Airbnb pricing varies by date. Always set `checkIn` and `checkOut` for accurate 
 ### Pipeline
 1. **Search matching properties** -> `tri_angle/redfin-search`
    - Key input: `location`, `minPrice`, `maxPrice` (from lead payload)
-2. **Enrich lead with LinkedIn signals** -> `harvestapi/linkedin-profile-scraper`
-   - Key input: `profileUrls` (optional - use only when lead email resolves to a LinkedIn profile)
 
 ### Output fields
 Step 1: `address`, `price`, `beds`, `baths`, `status`, `url`
-Step 2: `headline`, `currentCompany`, `experience[]` (income/seniority signals)
 
 ### Gotcha
-The LinkedIn enrichment step is optional - only run it when the lead's identity is known and a LinkedIn profile URL is available. The core routing logic (hot/warm/cold tier + agent assignment) runs on the MLS webhook payload itself, with scraping used as enrichment. Lead scoring and routing output fields are AI-generated: `leadTier`, `assignedAgent`, `routingReason`.
+The core routing logic (hot/warm/cold tier + agent assignment) runs on the MLS webhook payload itself, with scraping used as enrichment. Lead scoring and routing output fields are AI-generated: `leadTier`, `assignedAgent`, `routingReason`.
 
 ## Construction and pre-market property discovery
 **When:** User wants to find new-construction projects or pre-market inventory before they appear on major listing portals.

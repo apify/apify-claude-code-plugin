@@ -82,7 +82,7 @@
 | Actor | Tier | Best for |
 |-------|------|----------|
 | harvestapi/linkedin-profile-search | community | find profiles |
-| harvestapi/linkedin-profile-scraper | community | profile with email |
+| harvestapi/linkedin-profile-scraper | community | profile details |
 | harvestapi/linkedin-company | community | company details |
 | harvestapi/linkedin-company-employees | community | employee lists |
 | harvestapi/linkedin-company-posts | community | company page posts |
@@ -100,7 +100,7 @@
 | apimaestro/linkedin-post-reshares | community | post reshares |
 | apimaestro/linkedin-post-detail | community | post details |
 | apimaestro/linkedin-profile-full-sections-scraper | community | full profile data |
-| dev_fusion/linkedin-profile-scraper | community | mass scraping + email |
+| dev_fusion/linkedin-profile-scraper | community | bulk profile details |
 
 ## Google Maps
 
@@ -179,7 +179,6 @@
 | apify/web-scraper | apify | general web scraping |
 | apify/cheerio-scraper | apify | fast HTML parsing |
 | apify/playwright-scraper | apify | JS-heavy sites |
-| apify/camoufox-scraper | apify | anti-bot sites |
 | apify/sitemap-extractor | apify | sitemap URLs |
 | lukaskrivka/article-extractor-smart | community | article extraction |
 

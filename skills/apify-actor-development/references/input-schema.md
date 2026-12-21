@@ -48,7 +48,7 @@ The input schema defines the input parameters for an Actor. It's a JSON object c
         "proxyConfiguration": {
             "title": "Proxy Configuration",
             "type": "object",
-            "description": "Proxy settings for anti-bot protection",
+            "description": "Select proxies to be used by your crawler.",
             "editor": "proxy",
             "default": { "useApifyProxy": false }
         },

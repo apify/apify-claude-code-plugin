@@ -20,7 +20,7 @@ Step 2: matched pairs with `similarityScore`, `sourceProduct`, `targetProduct`
 `apify/e-commerce-scraping-tool` is pay-per-result. For 200 product URLs daily, expect ~$0.50-$1/run depending on site complexity.
 
 ### Gotcha
-Many e-commerce sites use bot protection. If `e-commerce-scraping-tool` returns empty prices, fall back to `apify/camoufox-scraper` with residential proxy. Set `sessionPoolName` to reuse sessions and reduce blocks.
+If `e-commerce-scraping-tool` returns empty prices, check the Actor's README or try another Actor from the Store.
 
 ---
 
@@ -73,7 +73,7 @@ Supplier portals often require login. Use `apify/playwright-scraper` with `initi
 ### Pipeline
 1. **Scrape deals pages** -> `apify/e-commerce-scraping-tool`
    - Key input: `startUrls` (competitor deal/sale page URLs), `proxyConfiguration`
-2. **Dynamic JS deal pages** (fallback) -> `apify/camoufox-scraper`
+2. **Dynamic JS deal pages** (fallback) -> `apify/playwright-scraper`
    - Pipe: failed URLs from step 1 -> `startUrls`
 3. **AI extract promotion details** (n8n: OpenAI node extracts discount %, promo code, expiry from raw text)
 4. **Dedup and alert** (n8n: compare against stored deals DB, Slack notify on new deals)
